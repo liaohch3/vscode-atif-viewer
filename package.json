@@ -1,0 +1,148 @@
+{
+  "name": "atif-viewer",
+  "displayName": "ATIF Viewer",
+  "description": "Interactive timeline viewer for Agent Trajectory Interchange Format (ATIF v1.0–v2.0) JSON & JSONL files in VS Code",
+  "version": "1.0.0",
+  "publisher": "liaohch3",
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "galleryBanner": {
+    "color": "#0f172a",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/liaohch3/vscode-atif-viewer.git"
+  },
+  "homepage": "https://github.com/liaohch3/vscode-atif-viewer#readme",
+  "bugs": {
+    "url": "https://github.com/liaohch3/vscode-atif-viewer/issues"
+  },
+  "keywords": [
+    "atif",
+    "agent",
+    "trajectory",
+    "harbor",
+    "llm",
+    "jsonl",
+    "visualizer",
+    "ai-agents",
+    "codex",
+    "claude"
+  ],
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Visualization"
+  ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "atifViewer",
+        "displayName": "ATIF Viewer",
+        "priority": "option",
+        "selector": [
+          {
+            "filenamePattern": "*.json"
+          },
+          {
+            "filenamePattern": "*.jsonl"
+          }
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "command": "atif-viewer.open",
+        "title": "ATIF Viewer: Open Trajectory",
+        "icon": "$(type-hierarchy-sub)"
+      },
+      {
+        "command": "atif-viewer.showSource",
+        "title": "ATIF Viewer: Show Source",
+        "icon": "$(file-code)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "when": "(resourceLangId == json || resourceLangId == jsonl || resourceFilename =~ /\\.jsonl$/i) && activeCustomEditorId != atifViewer",
+          "command": "atif-viewer.open",
+          "group": "navigation"
+        },
+        {
+          "when": "activeCustomEditorId == atifViewer",
+          "command": "atif-viewer.showSource",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "ATIF Viewer",
+      "properties": {
+        "atifViewer.showUtilitySteps": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show utility steps in the trajectory viewer by default."
+        },
+        "atifViewer.language": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "en",
+            "zh-CN"
+          ],
+          "default": "auto",
+          "description": "Display language for ATIF Viewer ('auto' follows VS Code display language)."
+        },
+        "atifViewer.renderMarkdown": {
+          "type": "boolean",
+          "default": true,
+          "description": "Render message and reasoning content as Markdown with syntax highlighting by default."
+        },
+        "atifViewer.showOutline": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the right-side step outline sidebar by default on wide editors."
+        },
+        "atifViewer.allowExternalMedia": {
+          "type": "boolean",
+          "default": false,
+          "description": "Allow loading local media files outside the active workspace or trajectory directory (up to 10 MB)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build:ext": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --sourcemap",
+    "build:webview": "vite build --config webview-ui/vite.config.ts",
+    "build": "npm run build:ext && npm run build:webview",
+    "vscode:prepublish": "npm run build",
+    "dev:webview": "vite --config webview-ui/vite.config.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p webview-ui/tsconfig.json",
+    "test": "vitest run",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/dompurify": "^3.0.5",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/vscode": "^1.90.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "@vscode/codicons": "^0.0.45",
+    "@vscode/vsce": "^3.2.2",
+    "dompurify": "^3.5.2",
+    "esbuild": "^0.24.2",
+    "highlight.js": "^11.13.0",
+    "marked": "^18.4.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7",
+    "vitest": "^2.1.8"
+  }
+}

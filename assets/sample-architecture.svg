@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="220" viewBox="0 0 640 220">
+  <rect width="640" height="220" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="320" y="34" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="16" font-weight="600" fill="#0f172a">ATIF Viewer Architecture</text>
+  <rect x="30" y="70" width="160" height="90" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+  <text x="110" y="108" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="13" font-weight="600" fill="#1e3a8a">ATIF Files</text>
+  <text x="110" y="128" text-anchor="middle" font-family="monospace" font-size="11" fill="#1e40af">v1.0–v1.8 .json</text>
+  <text x="110" y="144" text-anchor="middle" font-family="monospace" font-size="11" fill="#1e40af">v2.0 .atif(-e).jsonl</text>
+  <line x1="190" y1="115" x2="236" y2="115" stroke="#475569" stroke-width="2"/>
+  <polygon points="236,110 248,115 236,120" fill="#475569"/>
+  <rect x="248" y="70" width="144" height="90" rx="8" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
+  <text x="320" y="108" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="13" font-weight="600" fill="#14532d">Extension Host</text>
+  <text x="320" y="128" text-anchor="middle" font-family="monospace" font-size="11" fill="#166534">Custom Editor</text>
+  <text x="320" y="144" text-anchor="middle" font-family="monospace" font-size="11" fill="#166534">Media + Line Jump</text>
+  <line x1="392" y1="115" x2="438" y2="115" stroke="#475569" stroke-width="2"/>
+  <polygon points="438,110 450,115 438,120" fill="#475569"/>
+  <rect x="450" y="70" width="160" height="90" rx="8" fill="#ede9fe" stroke="#8b5cf6" stroke-width="2"/>
+  <text x="530" y="108" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="13" font-weight="600" fill="#4c1d95">React Webview</text>
+  <text x="530" y="128" text-anchor="middle" font-family="monospace" font-size="11" fill="#5b21b6">Markdown · Outline</text>
+  <text x="530" y="144" text-anchor="middle" font-family="monospace" font-size="11" fill="#5b21b6">Unescape · Errors</text>
+  <text x="320" y="196" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" fill="#64748b">Sample multimodal image rendered directly via VS Code Webview URI</text>
+</svg>

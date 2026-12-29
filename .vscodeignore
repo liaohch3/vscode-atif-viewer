@@ -1,0 +1,16 @@
+src/**
+shared/**
+webview-ui/**
+tests/**
+docs/**
+.github/**
+node_modules/**
+.gitignore
+tsconfig.json
+vitest.config.ts
+CONTRIBUTING.md
+README.zh-CN.md
+assets/icon.svg
+*.vsix
+*.map
+**/*.map
