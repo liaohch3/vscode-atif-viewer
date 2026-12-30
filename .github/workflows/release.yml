@@ -82,7 +82,7 @@ jobs:
           sha256sum "$file"
 
       - name: Publish to VS Code Marketplace with Trusted Publishing
-        run: npx --yes @vscode/vsce@4.0.0 publish --oidc --skip-duplicate --packagePath *.vsix
+        run: npx --yes @vscode/vsce@4.1.1 publish --oidc --skip-duplicate --packagePath *.vsix
 
   open-vsx:
     needs: release
