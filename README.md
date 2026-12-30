@@ -1,6 +1,6 @@
 # ATIF Viewer
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](LICENSE)
 [![CI](https://github.com/liaohch3/vscode-atif-viewer/actions/workflows/ci.yml/badge.svg)](https://github.com/liaohch3/vscode-atif-viewer/actions/workflows/ci.yml)
 [![ATIF](https://img.shields.io/badge/ATIF-v1.0%E2%80%93v2.0-2aa198.svg)](https://atif.harborframework.com/)
 
@@ -59,7 +59,7 @@ Built with **TypeScript**, **React 19**, **Vite**, **marked**, **highlight.js**,
 Download the latest `.vsix` from [Releases](https://github.com/liaohch3/vscode-atif-viewer/releases) and install:
 
 ```bash
-code --install-extension atif-viewer-1.0.0.vsix
+code --install-extension atif-viewer-1.0.1.vsix
 ```
 
 Then open any `.json` or `.jsonl` ATIF file and click the **ATIF Viewer** icon in the editor title bar (or run **ATIF Viewer: Open Trajectory** from the Command Palette).
@@ -95,4 +95,4 @@ Thanks also to the **[Harbor / ATIF Specification](https://atif.harborframework.
 
 ## License
 
-[MIT](LICENSE) © 2026 liaohch3
+[MITNC-1.1 (MIT + No Capture)](LICENSE) © 2026 liaohch3

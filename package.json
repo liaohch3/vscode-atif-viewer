@@ -2,9 +2,9 @@
   "name": "atif-viewer",
   "displayName": "ATIF Viewer",
   "description": "Interactive timeline viewer for Agent Trajectory Interchange Format (ATIF v1.0–v2.0) JSON & JSONL files in VS Code",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "liaohch3",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "icon": "assets/icon.png",
   "galleryBanner": {
     "color": "#0f172a",

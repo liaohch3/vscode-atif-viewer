@@ -2,6 +2,11 @@
 
 All notable changes to **ATIF Viewer** will be documented in this file.
 
+## [1.0.1] - 2026-12-30
+
+### Changed
+- Changed project license from MIT to **MITNC-1.1 (MIT + No Capture License)** (`SPDX-License-Identifier: LicenseRef-MITNC-1.1`) and updated `package.json` (`SEE LICENSE IN LICENSE`) and documentation accordingly.
+
 ## [1.0.0] - 2026-12-29
 
 Initial open-source release of **ATIF Viewer** (`liaohch3.atif-viewer`), evolved from the original concept of `waldekmastykarz/vsc-atifviz` on a React 19 + TypeScript + Vite architecture.

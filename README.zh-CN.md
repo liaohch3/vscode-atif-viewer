@@ -1,6 +1,6 @@
 # ATIF Viewer
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](LICENSE)
 [![CI](https://github.com/liaohch3/vscode-atif-viewer/actions/workflows/ci.yml/badge.svg)](https://github.com/liaohch3/vscode-atif-viewer/actions/workflows/ci.yml)
 [![ATIF](https://img.shields.io/badge/ATIF-v1.0%E2%80%93v2.0-2aa198.svg)](https://atif.harborframework.com/)
 
@@ -59,7 +59,7 @@
 前往 [Releases](https://github.com/liaohch3/vscode-atif-viewer/releases) 下载 `.vsix` 后执行：
 
 ```bash
-code --install-extension atif-viewer-1.0.0.vsix
+code --install-extension atif-viewer-1.0.1.vsix
 ```
 
 打开任意 ATIF `.json` 或 `.jsonl` 文件，点击编辑器右上角的 **ATIF Viewer** 图标（或执行 `ATIF Viewer: Open Trajectory`）。
@@ -93,6 +93,6 @@ ATIF Viewer 的创意与基础交互源于 MIT 开源项目 **[ATIF Preview (`wa
 
 同时感谢 **[Harbor / ATIF 规范](https://atif.harborframework.com/)** 社区推动智能体轨迹格式标准化。
 
-## 开源协议
+## 许可协议
 
-[MIT](LICENSE) © 2026 liaohch3
+[MITNC-1.1（MIT + No Capture）](LICENSE) © 2026 liaohch3
