@@ -5,12 +5,21 @@ on:
     tags:
       - 'v*'
   workflow_dispatch:
+    inputs:
+      marketplace_tag:
+        description: 'Optional: publish only an existing GitHub Release to VS Code Marketplace (e.g. v1.0.1). Run from main.'
+        type: string
+        required: false
+        default: ''
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   release:
+    if: inputs.marketplace_tag == ''
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -33,15 +42,61 @@ jobs:
           files: '*.vsix'
           generate_release_notes: true
 
-      - name: Publish to VS Code Marketplace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vsix
+          path: '*.vsix'
+          if-no-files-found: error
+          retention-days: 7
+
+  marketplace:
+    needs: release
+    if: >-
+      !cancelled() && (needs.release.result == 'success' ||
+      (needs.release.result == 'skipped' && inputs.marketplace_tag != '' && github.ref == 'refs/heads/main'))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/download-artifact@v4
+        if: inputs.marketplace_tag == ''
+        with:
+          name: vsix
+
+      - name: Download the original VSIX from GitHub Releases
+        if: inputs.marketplace_tag != ''
         env:
-          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.marketplace_tag }}
         run: |
-          if [ -n "$VSCE_PAT" ]; then
-            npx @vscode/vsce publish --packagePath *.vsix
-          else
-            echo "VSCE_PAT not set; skipping VS Code Marketplace publish."
-          fi
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 1
+          file="atif-viewer-${TAG#v}.vsix"
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern "$file"
+          unzip -p "$file" extension/package.json | jq -e --arg version "${TAG#v}" '
+            .publisher == "liaohch3" and .name == "atif-viewer" and .version == $version'
+          sha256sum "$file"
+
+      - name: Publish to VS Code Marketplace with Trusted Publishing
+        run: npx --yes @vscode/vsce@4.0.0 publish --oidc --skip-duplicate --packagePath *.vsix
+
+  open-vsx:
+    needs: release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: vsix
 
       - name: Publish to Open VSX Registry
         env:
