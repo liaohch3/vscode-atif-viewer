@@ -1,5 +1,7 @@
 # ATIF Viewer
 
+[![VS Code Marketplace](https://vsmarketplacebadges.dev/version-short/liaohch3.atif-viewer.svg?color=007ACC&label=VS%20Code%20Marketplace)](https://marketplace.visualstudio.com/items?itemName=liaohch3.atif-viewer)
+[![Open VSX](https://img.shields.io/open-vsx/v/liaohch3/atif-viewer?label=Open%20VSX&color=a60ee5)](https://open-vsx.org/extension/liaohch3/atif-viewer)
 [![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](LICENSE)
 [![CI](https://github.com/liaohch3/vscode-atif-viewer/actions/workflows/ci.yml/badge.svg)](https://github.com/liaohch3/vscode-atif-viewer/actions/workflows/ci.yml)
 [![ATIF](https://img.shields.io/badge/ATIF-v1.0%E2%80%93v2.0-2aa198.svg)](https://atif.harborframework.com/)
@@ -54,6 +56,18 @@
 
 ## 安装方式
 
+### 从 VS Code Marketplace 安装
+
+前往 **[VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=liaohch3.atif-viewer)** 一键安装，或在 VS Code 扩展商店中搜索 **ATIF Viewer**，也可以通过命令行安装：
+
+```bash
+code --install-extension liaohch3.atif-viewer
+```
+
+### 从 Open VSX Registry 安装（Cursor / Windsurf / VSCodium / Antigravity）
+
+前往 **[Open VSX Registry](https://open-vsx.org/extension/liaohch3/atif-viewer)** 安装，或在编辑器的扩展商店中直接搜索 **ATIF Viewer**。
+
 ### 从 GitHub Releases 安装
 
 前往 [Releases](https://github.com/liaohch3/vscode-atif-viewer/releases) 下载 `.vsix` 后执行：
@@ -62,7 +76,7 @@
 code --install-extension atif-viewer-1.0.1.vsix
 ```
 
-打开任意 ATIF `.json` 或 `.jsonl` 文件，点击编辑器右上角的 **ATIF Viewer** 图标（或执行 `ATIF Viewer: Open Trajectory`）。
+安装完成后，打开任意 ATIF `.json` 或 `.jsonl` 文件，点击编辑器右上角的 **ATIF Viewer** 图标（或执行 `ATIF Viewer: Open Trajectory`）。
 
 ### 从源码构建
 

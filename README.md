@@ -1,5 +1,7 @@
 # ATIF Viewer
 
+[![VS Code Marketplace](https://vsmarketplacebadges.dev/version-short/liaohch3.atif-viewer.svg?color=007ACC&label=VS%20Code%20Marketplace)](https://marketplace.visualstudio.com/items?itemName=liaohch3.atif-viewer)
+[![Open VSX](https://img.shields.io/open-vsx/v/liaohch3/atif-viewer?label=Open%20VSX&color=a60ee5)](https://open-vsx.org/extension/liaohch3/atif-viewer)
 [![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](LICENSE)
 [![CI](https://github.com/liaohch3/vscode-atif-viewer/actions/workflows/ci.yml/badge.svg)](https://github.com/liaohch3/vscode-atif-viewer/actions/workflows/ci.yml)
 [![ATIF](https://img.shields.io/badge/ATIF-v1.0%E2%80%93v2.0-2aa198.svg)](https://atif.harborframework.com/)
@@ -54,6 +56,18 @@ Built with **TypeScript**, **React 19**, **Vite**, **marked**, **highlight.js**,
 
 ## Installation
 
+### From VS Code Marketplace
+
+Install directly from the **[VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=liaohch3.atif-viewer)**, search for **ATIF Viewer** in VS Code Extensions, or run:
+
+```bash
+code --install-extension liaohch3.atif-viewer
+```
+
+### From Open VSX Registry (Cursor / Windsurf / VSCodium / Antigravity)
+
+Install from the **[Open VSX Registry](https://open-vsx.org/extension/liaohch3/atif-viewer)**, or search for **ATIF Viewer** in your editor's Extensions panel.
+
 ### From GitHub Releases
 
 Download the latest `.vsix` from [Releases](https://github.com/liaohch3/vscode-atif-viewer/releases) and install:
@@ -62,7 +76,7 @@ Download the latest `.vsix` from [Releases](https://github.com/liaohch3/vscode-a
 code --install-extension atif-viewer-1.0.1.vsix
 ```
 
-Then open any `.json` or `.jsonl` ATIF file and click the **ATIF Viewer** icon in the editor title bar (or run **ATIF Viewer: Open Trajectory** from the Command Palette).
+After installation, open any `.json` or `.jsonl` ATIF file and click the **ATIF Viewer** icon in the editor title bar (or run **ATIF Viewer: Open Trajectory** from the Command Palette).
 
 ### Build from Source
 
