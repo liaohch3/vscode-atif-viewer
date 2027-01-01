@@ -219,6 +219,12 @@ export const TrajectoryView: React.FC<TrajectoryViewProps> = ({
   }, []);
 
   const handleToggleStep = useCallback((index: number) => {
+    const el = stepRefs.current[index];
+    const wasExpandedAndScrolledPast =
+      el != null &&
+      el.classList.contains('expanded') &&
+      el.getBoundingClientRect().top < 0;
+
     setFocusedStepIndex(index);
     setExpandedSteps((prev) => {
       const next = new Set(prev);
@@ -229,6 +235,16 @@ export const TrajectoryView: React.FC<TrajectoryViewProps> = ({
       }
       return next;
     });
+
+    if (wasExpandedAndScrolledPast) {
+      requestAnimationFrame(() => {
+        const target = stepRefs.current[index];
+        if (target) {
+          const top = target.getBoundingClientRect().top + window.scrollY - 12;
+          window.scrollTo({ top: Math.max(0, top), behavior: 'instant' });
+        }
+      });
+    }
   }, []);
 
   const handleExpandAll = useCallback(() => {
